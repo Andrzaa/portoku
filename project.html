@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — Danish Andra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="halaman-project">
+  <header class="header proyek-header" id="top">
+    <h1 class="nama proyek-judul-utama">
+      <span class="geser-kiri">
+        <span class="nama-depan">Project</span>
+      </span>
+      <span class="geser-kanan">
+        <span class="nama-belakang">Danish</span>
+      </span>
+    </h1>
+
+    <p class="email">Kumpulan proyek, bahasa pemrograman &amp; eksperimen</p>
+
+    <nav class="sosmed">
+      <a href="index.html">Kembali ke Utama</a>
+      <a href="https://github.com/Andrzaa" target="_blank" rel="noopener noreferrer">github</a>
+      <a href="https://www.instagram.com/andra_danish77/" target="_blank" rel="noopener noreferrer">instagram</a>
+    </nav>
+
+    <div class="rumput" aria-hidden="true"></div>
+  </header>
+
+  <main class="bawah-tanah proyek-main">
+    <section class="kotak kiri interaktif proyek-kartu" id="jawa-sharp" data-section="aktif">
+      <div class="kotak-kepala">
+        <h2>Jawa# (JawaSharp)</h2>
+        <span class="status-badge">[BUKA]</span>
+      </div>
+      <p class="ringkasan">Bahasa pemrograman interpretatif berbasis Node.js dengan sintaks Jawa Ngoko yang santai.</p>
+      <div class="detail-panel" hidden>
+        <ul class="daftar-item">
+          <li><strong>Mulai dikembangkan:</strong> 11 Desember 2026, memakai ekstensi file <code>.jwn</code>.</li>
+          <li><strong>Sintaks &amp; fitur:</strong> Variabel <code>gawe</code>, output <code>nampilno()</code> &amp; <code>wara()</code>, input <code>takon()</code>, kondisi <code>yen</code>/<code>liyane</code>, logika <code>lan</code>/<code>utawa</code>, perulangan <code>mutere</code>/<code>kanggo</code>/<code>selagi</code> + kontrol <code>wayah</code>/<code>terus</code>, serta array <code>tumpuk[]</code> (<code>dowo()</code>, <code>tambah()</code>).</li>
+        </ul>
+        <pre class="kode-blok"><code>gawe jeneng = "Budi";
+nampilno("Halo " + jeneng + "!");
+
+gawe umur = 20;
+yen (umur &gt;= 17) { wara("Wis diwasa, oleh nyetir motor!"); }
+liyane { wara("Isih bocah, ora oleh nyetir!"); }</code></pre>
+        <div class="aksi-download-proyek">
+          <a href="https://github.com/Andrzaa/jawasharp" target="_blank" rel="noopener noreferrer" class="tombol-download-jwn">Download di GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="jalur-titik turun-kanan" aria-hidden="true"></div>
+
+    <section class="kotak kanan terkunci proyek-kartu" id="coming-soon" data-section="terkunci" aria-disabled="true">
+      <div class="kotak-kepala">
+        <h2>Coming soon</h2>
+        <span class="status-badge terkunci-badge">[TERKUNCI]</span>
+      </div>
+      <p class="ringkasan">Proyek berikutnya masih dirahasiakan dulu — tunggu update selanjutnya!</p>
+    </section>
+
+    <div class="jalur-titik turun-kiri" aria-hidden="true"></div>
+
+    <div class="aksi-balik-main">
+      <a href="index.html" class="tombol-balik-main" id="btn-kembali-index">&lt;- Kembali ke Main</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Danish Andra</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

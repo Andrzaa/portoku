@@ -1,0 +1,702 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background-color: #3b2314;
+  color: #f4efe6;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+img,
+svg {
+  display: block;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* Permukaan tanah & header dengan gradasi langit */
+.header {
+  position: relative;
+  min-height: 100vh;
+  padding: 48px 24px 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, #4fc3f7 0%, #81d4fa 58%, #dcedc8 100%);
+  border-bottom: 14px solid #4e342e;
+  view-timeline-name: --header-scroll;
+  view-timeline-axis: block;
+  animation: header-hilang linear both;
+  animation-timeline: --header-scroll;
+  animation-range: exit 25% exit 100%;
+}
+
+@keyframes header-hilang {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* Layer awan bergerak */
+.awan-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.awan {
+  position: absolute;
+}
+
+.awan-1 {
+  top: 12%;
+  animation: awan-jalan 36s linear infinite;
+}
+
+.awan-2 {
+  top: 26%;
+  animation: awan-jalan 52s linear -18s infinite;
+}
+
+@keyframes awan-jalan {
+  from {
+    transform: translateX(-220px);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+/* Layer hewan pixel di permukaan */
+.hewan-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.burung-jalur,
+.kucing-jalur {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.hewan-kena-klik {
+  filter: brightness(1.2);
+}
+
+/* Burung terbang melintas di langit */
+.burung-jalur {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  padding: 8px;
+  animation: burung-terbang 14s linear infinite;
+}
+
+.burung-jalur.hewan-kena-klik .burung-kepak {
+  animation: kepak-sayap 0.14s steps(2, end) infinite;
+}
+
+.burung-kepak {
+  animation: kepak-sayap 0.36s steps(2, end) infinite;
+}
+
+@keyframes burung-terbang {
+  from {
+    transform: translateX(-80px) translateY(0);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-10px);
+  }
+  to {
+    transform: translateX(110vw) translateY(0);
+  }
+}
+
+@keyframes kepak-sayap {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+/* Kucing berurutan: kuning -> hitam -> belang */
+.kucing-jalur {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  padding: 4px;
+  z-index: 5;
+  animation: kucing-jalan 24s linear infinite;
+}
+
+.kucing-kuning {
+  animation-delay: 0s;
+}
+
+.kucing-hitam {
+  animation-delay: -8s;
+}
+
+.kucing-belang {
+  animation-delay: -16s;
+}
+
+.kucing-langkah {
+  animation: langkah-kucing 0.4s steps(2, end) infinite;
+}
+
+@keyframes kucing-jalan {
+  0% {
+    transform: translateX(-70px) scaleX(1);
+  }
+  48% {
+    transform: translateX(82vw) scaleX(1);
+  }
+  50% {
+    transform: translateX(82vw) scaleX(-1);
+  }
+  98% {
+    transform: translateX(-70px) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-70px) scaleX(1);
+  }
+}
+
+@keyframes langkah-kucing {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Lapisan rumput hijau di paling bawah header */
+.rumput {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background-color: #558b2f;
+  border-top: 8px solid #7cb342;
+  z-index: 2;
+}
+
+/* Pohon pixel berdiri pas di atas rumput */
+.pohon-pixel {
+  position: absolute;
+  left: 6%;
+  bottom: 36px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.nama,
+.email,
+.sosmed {
+  position: relative;
+  z-index: 4;
+}
+
+.nama {
+  width: min(100%, 720px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: #1b2612;
+  text-shadow: 4px 4px 0 #dcedc8;
+  margin-bottom: 28px;
+}
+
+/* Wrapper khusus geser keluar saat scroll */
+.geser-kiri {
+  align-self: flex-start;
+  animation: keluar-kiri linear both;
+  animation-timeline: --header-scroll;
+  animation-range: exit 15% exit 100%;
+}
+
+.geser-kanan {
+  align-self: flex-end;
+  animation: keluar-kanan linear both;
+  animation-timeline: --header-scroll;
+  animation-range: exit 15% exit 100%;
+}
+
+/* Elemen teks khusus animasi masuk saat halaman dibuka */
+.nama-depan {
+  display: inline-block;
+  animation: masuk-kiri 0.7s steps(6, end) both;
+}
+
+.nama-belakang {
+  display: inline-block;
+  animation: masuk-kanan 0.7s steps(7, end) 0.15s both;
+}
+
+@keyframes masuk-kiri {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes masuk-kanan {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes keluar-kiri {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-140px);
+  }
+}
+
+@keyframes keluar-kanan {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(140px);
+  }
+}
+
+.email {
+  font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+  color: #1f2917;
+  background-color: #ffffff;
+  padding: 10px 16px;
+  border: 3px solid #1f2917;
+  margin-bottom: 28px;
+  max-width: 100%;
+}
+
+.sosmed {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sosmed a {
+  text-decoration: none;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  color: #fff8e1;
+  background-color: #3e2723;
+  padding: 12px 18px;
+  border: 3px solid #1b100e;
+  transition: transform 0.1s steps(2);
+}
+
+.sosmed a:hover {
+  transform: translateY(-2px);
+  background-color: #4e342e;
+}
+
+/* Area bawah tanah & zig-zag section */
+.bawah-tanah {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Jalur titik-titik penghubung sesuai sketsa */
+.jalur-titik {
+  position: relative;
+  z-index: 1;
+  width: 56%;
+  height: 36px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #ffe082 3px, transparent 3.5px),
+    radial-gradient(circle, #ffe082 3px, transparent 3.5px),
+    radial-gradient(circle, #ffe082 3px, transparent 3.5px);
+  background-size: 28px 12px;
+  background-repeat: repeat-x;
+  background-position:
+    0 2px,
+    14px 15px,
+    28px 28px;
+  opacity: 0.78;
+}
+
+.jalur-titik.turun-kanan {
+  align-self: center;
+  transform: skewY(8deg);
+}
+
+.jalur-titik.turun-kiri {
+  align-self: center;
+  transform: skewY(-8deg);
+}
+
+/* Dekorasi bawah tanah (tikus gali di kiri & fosil dino di kanan) */
+.dekorasi-tanah {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tikus-tanah {
+  position: absolute;
+  top: 28%;
+  left: 3%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.tikus-gali-gerak {
+  animation: tikus-menggali 0.35s steps(2, end) infinite;
+}
+
+@keyframes tikus-menggali {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(-4deg);
+  }
+}
+
+.remah-tanah {
+  animation: remah-terlempar 0.5s steps(3, end) infinite;
+}
+
+@keyframes remah-terlempar {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -12px);
+  }
+}
+
+.fosil-dino {
+  position: absolute;
+  right: 3%;
+  opacity: 0.85;
+}
+
+.fosil-1 {
+  top: 14%;
+}
+
+.fosil-2 {
+  bottom: 14%;
+}
+
+.kotak {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  padding: 20px;
+  background-color: #5d4037;
+  border: 4px solid #1f120d;
+  box-shadow:
+    inset 4px 4px 0 #8d6e63,
+    inset -4px -4px 0 #3e2723,
+    8px 8px 0 #1f120d;
+}
+
+.kotak h2 {
+  font-size: 1rem;
+  color: #ffe082;
+  margin-bottom: 12px;
+}
+
+.kotak p {
+  font-size: 0.75rem;
+  color: #f4efe6;
+}
+
+.kotak.interaktif {
+  cursor: pointer;
+  transition: transform 0.12s steps(2);
+}
+
+.kotak.interaktif:hover {
+  transform: translateY(-3px);
+}
+
+.kotak.interaktif.terbuka {
+  background-color: #6d4c41;
+  border-color: #ffe082;
+}
+
+a.kotak.tautan-proyek {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.12s steps(2);
+}
+
+a.kotak.tautan-proyek:hover {
+  transform: translateY(-3px);
+  border-color: #ffe082;
+}
+
+.kotak-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.kotak-kepala h2 {
+  margin-bottom: 0;
+}
+
+.status-badge {
+  font-size: 0.6rem;
+  color: #1b2612;
+  background-color: #aed581;
+  padding: 4px 7px;
+  border: 2px solid #1f120d;
+  flex-shrink: 0;
+}
+
+.terkunci-badge {
+  color: #ffccbc;
+  background-color: #3e2723;
+}
+
+.kotak.terkunci {
+  opacity: 0.68;
+  cursor: not-allowed;
+  background-color: #4e342e;
+}
+
+.detail-panel {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed rgba(255, 224, 130, 0.45);
+  font-size: 0.68rem;
+  color: #fff8e1;
+}
+
+.detail-panel code {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.62rem;
+  color: #ffe082;
+  background-color: #2b1912;
+  padding: 2px 5px;
+  border: 1px solid #8d6e63;
+}
+
+.daftar-item {
+  list-style: square;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.daftar-item strong {
+  color: #ffe082;
+}
+
+.kode-blok {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #24140e;
+  border: 2px solid #8d6e63;
+  overflow-x: auto;
+  line-height: 1.65;
+}
+
+.kode-blok code {
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-size: 0.58rem;
+  white-space: pre;
+}
+
+.aksi-download-proyek {
+  margin-top: 14px;
+}
+
+.tombol-download-jwn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.65rem;
+  color: #1b2612;
+  background-color: #ffe082;
+  padding: 10px 14px;
+  border: 3px solid #1f120d;
+  box-shadow: 4px 4px 0 #1f120d;
+  transition: transform 0.1s steps(2);
+}
+
+.tombol-download-jwn:hover {
+  transform: translateY(-2px);
+  background-color: #ffecb3;
+}
+
+.aksi-balik-main {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.tombol-balik-main {
+  text-decoration: none;
+  font-size: 0.75rem;
+  color: #1b2612;
+  background-color: #aed581;
+  padding: 12px 18px;
+  border: 3px solid #1f120d;
+  box-shadow: 5px 5px 0 #1f120d;
+  transition: transform 0.1s steps(2);
+}
+
+.tombol-balik-main:hover {
+  transform: translateY(-2px);
+  background-color: #c5e1a5;
+}
+
+.kiri {
+  align-self: flex-start;
+}
+
+.kanan {
+  align-self: flex-end;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.7rem;
+  color: #bcaaa4;
+  background-color: #261610;
+  border-top: 4px solid #140b08;
+}
+
+@media (max-width: 640px) {
+  .email {
+    font-size: 0.58rem;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  .pohon-pixel svg {
+    width: 110px;
+    height: 124px;
+  }
+
+  .bawah-tanah {
+    padding: 56px 18px 110px;
+    gap: 32px;
+  }
+
+  .jalur-titik {
+    width: 78%;
+    height: 28px;
+    background-size: 22px 10px;
+    background-position:
+      0 2px,
+      11px 12px,
+      22px 22px;
+  }
+
+  .dekorasi-tanah {
+    z-index: 2;
+  }
+
+  .tikus-tanah {
+    top: auto;
+    bottom: 24px;
+    left: 18px;
+  }
+
+  .tikus-tanah svg:first-child {
+    width: 56px;
+    height: 36px;
+  }
+
+  .fosil-1 {
+    top: auto;
+    bottom: 72px;
+    right: 18px;
+  }
+
+  .fosil-1 svg {
+    width: 148px;
+    height: 55px;
+  }
+
+  .fosil-2 {
+    bottom: 24px;
+    right: 18px;
+  }
+
+  .fosil-2 svg {
+    width: 108px;
+    height: 45px;
+  }
+
+  .kiri,
+  .kanan {
+    align-self: stretch;
+    width: 100%;
+  }
+}

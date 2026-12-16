@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danish Andra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <h1 class="nama">
+      <span class="geser-kiri">
+        <span class="nama-depan">Danish</span>
+      </span>
+      <span class="geser-kanan">
+        <span class="nama-belakang">Andra</span>
+      </span>
+    </h1>
+
+    <p class="email">andradanish2112@gmail.com</p>
+
+    <nav class="sosmed">
+      <a href="https://github.com/Andrzaa" target="_blank" rel="noopener noreferrer">github</a>
+      <a href="https://www.instagram.com/andzrza/" target="_blank" rel="noopener noreferrer">instagram</a>
+      <!-- Sementara aja dlu,, nanti tggu ada chanel youtube -->
+      <a href="https://www.youtube.com/@And_ra01" target="_blank" rel="noopener noreferrer">Youtube</a>
+    </nav>
+
+    <!-- Awan pixel bergerak -->
+    <div class="awan-layer" aria-hidden="true">
+      <div class="awan awan-1">
+        <svg viewBox="0 0 18 7" width="126" height="49" shape-rendering="crispEdges">
+          <rect x="4" y="1" width="8" height="2" fill="#ffffff"/>
+          <rect x="2" y="3" width="14" height="2" fill="#ffffff"/>
+          <rect x="1" y="5" width="16" height="2" fill="#e3f2fd"/>
+        </svg>
+      </div>
+
+      <div class="awan awan-2">
+        <svg viewBox="0 0 22 8" width="154" height="56" shape-rendering="crispEdges">
+          <rect x="5" y="1" width="10" height="2" fill="#ffffff"/>
+          <rect x="3" y="3" width="16" height="2" fill="#ffffff"/>
+          <rect x="1" y="5" width="20" height="3" fill="#e3f2fd"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Hewan pixel: burung terbang & 3 kucing berurutan (kuning, hitam, belang) -->
+    <div class="hewan-layer">
+      <div class="burung-jalur" role="button" tabindex="0" aria-label="Burung pixel, klik untuk kicauan">
+        <div class="burung-kepak">
+          <svg viewBox="0 0 14 10" width="56" height="40" shape-rendering="crispEdges">
+            <!-- Ekor -->
+            <rect x="1" y="3" width="2" height="2" fill="#37474f"/>
+            <rect x="2" y="4" width="2" height="2" fill="#455a64"/>
+            <!-- Badan & kepala -->
+            <rect x="4" y="4" width="5" height="3" fill="#37474f"/>
+            <rect x="8" y="3" width="3" height="3" fill="#546e7a"/>
+            <!-- Mata & paruh -->
+            <rect x="9" y="3" width="1" height="1" fill="#ffffff"/>
+            <rect x="11" y="4" width="2" height="1" fill="#ffb300"/>
+            <!-- Sayap -->
+            <rect class="sayap-atas" x="5" y="1" width="3" height="3" fill="#78909c"/>
+            <rect class="sayap-bawah" x="5" y="6" width="3" height="2" fill="#263238"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Kucing 1: Kuning -->
+      <div class="kucing-jalur kucing-kuning" role="button" tabindex="0" aria-label="Kucing kuning, klik untuk suara kucing">
+        <div class="kucing-langkah">
+          <svg viewBox="0 0 12 8" width="48" height="32" shape-rendering="crispEdges">
+            <rect x="8" y="1" width="1" height="1" fill="#ef6c00"/>
+            <rect x="10" y="1" width="1" height="1" fill="#ef6c00"/>
+            <rect x="8" y="2" width="3" height="3" fill="#fbc02d"/>
+            <rect x="9" y="3" width="1" height="1" fill="#1b1b1b"/>
+            <rect x="3" y="3" width="5" height="3" fill="#f9a825"/>
+            <rect x="1" y="2" width="2" height="2" fill="#ef6c00"/>
+            <rect x="3" y="6" width="1" height="2" fill="#e65100"/>
+            <rect x="5" y="6" width="1" height="2" fill="#e65100"/>
+            <rect x="7" y="6" width="1" height="2" fill="#e65100"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Kucing 2: Hitam -->
+      <div class="kucing-jalur kucing-hitam" role="button" tabindex="0" aria-label="Kucing hitam, klik untuk suara kucing">
+        <div class="kucing-langkah">
+          <svg viewBox="0 0 12 8" width="48" height="32" shape-rendering="crispEdges">
+            <rect x="8" y="1" width="1" height="1" fill="#111111"/>
+            <rect x="10" y="1" width="1" height="1" fill="#111111"/>
+            <rect x="8" y="2" width="3" height="3" fill="#212121"/>
+            <rect x="9" y="3" width="1" height="1" fill="#ffee58"/>
+            <rect x="3" y="3" width="5" height="3" fill="#1c1c1c"/>
+            <rect x="1" y="2" width="2" height="2" fill="#111111"/>
+            <rect x="3" y="6" width="1" height="2" fill="#000000"/>
+            <rect x="5" y="6" width="1" height="2" fill="#000000"/>
+            <rect x="7" y="6" width="1" height="2" fill="#000000"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Kucing 3: Belang -->
+      <div class="kucing-jalur kucing-belang" role="button" tabindex="0" aria-label="Kucing belang, klik untuk suara kucing">
+        <div class="kucing-langkah">
+          <svg viewBox="0 0 12 8" width="48" height="32" shape-rendering="crispEdges">
+            <rect x="8" y="1" width="1" height="1" fill="#6d4c41"/>
+            <rect x="10" y="1" width="1" height="1" fill="#f57c00"/>
+            <rect x="8" y="2" width="2" height="3" fill="#ffffff"/>
+            <rect x="10" y="2" width="1" height="3" fill="#f57c00"/>
+            <rect x="9" y="3" width="1" height="1" fill="#1b1b1b"/>
+            <rect x="3" y="3" width="5" height="3" fill="#ffffff"/>
+            <rect x="4" y="3" width="2" height="2" fill="#6d4c41"/>
+            <rect x="6" y="4" width="2" height="2" fill="#f57c00"/>
+            <rect x="1" y="2" width="2" height="2" fill="#6d4c41"/>
+            <rect x="3" y="6" width="1" height="2" fill="#6d4c41"/>
+            <rect x="5" y="6" width="1" height="2" fill="#ffffff"/>
+            <rect x="7" y="6" width="1" height="2" fill="#f57c00"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pohon pixel di sebelah kiri bawah -->
+    <div class="pohon-pixel" aria-hidden="true">
+      <svg viewBox="0 0 16 18" width="180" height="202" shape-rendering="crispEdges">
+        <!-- Daun -->
+        <rect x="4" y="1" width="8" height="2" fill="#4caf50"/>
+        <rect x="2" y="3" width="12" height="2" fill="#43a047"/>
+        <rect x="1" y="5" width="14" height="3" fill="#2e7d32"/>
+        <rect x="3" y="8" width="10" height="2" fill="#1b5e20"/>
+        <!-- Batang -->
+        <rect x="6" y="10" width="4" height="6" fill="#6d4c41"/>
+        <rect x="5" y="16" width="6" height="2" fill="#4e342e"/>
+      </svg>
+    </div>
+
+    <!-- Lapisan rumput permukaan tanah -->
+    <div class="rumput" aria-hidden="true"></div>
+  </header>
+
+  <main class="bawah-tanah" id="main-content">
+    <!-- Dekorasi bawah tanah: tikus tanah menggali di kiri & fosil dino di kanan -->
+    <div class="dekorasi-tanah" aria-hidden="true">
+      <!-- Tikus tanah lagi gali di sisi kiri -->
+      <div class="tikus-tanah">
+        <div class="tikus-gali-gerak">
+          <svg viewBox="0 0 14 9" width="70" height="45" shape-rendering="crispEdges">
+            <!-- Badan & ekor -->
+            <rect x="1" y="4" width="2" height="2" fill="#4e342e"/>
+            <rect x="3" y="3" width="6" height="4" fill="#6d4c41"/>
+            <!-- Kepala & moncong -->
+            <rect x="8" y="3" width="3" height="3" fill="#795548"/>
+            <rect x="11" y="4" width="2" height="2" fill="#ffab91"/>
+            <!-- Mata -->
+            <rect x="9" y="4" width="1" height="1" fill="#111111"/>
+            <!-- Cakar penggali -->
+            <rect class="cakar-gali" x="10" y="6" width="2" height="2" fill="#d7ccc8"/>
+          </svg>
+        </div>
+        <div class="remah-tanah">
+          <svg viewBox="0 0 8 4" width="32" height="16" shape-rendering="crispEdges">
+            <rect class="remah-1" x="1" y="2" width="2" height="2" fill="#261610"/>
+            <rect class="remah-2" x="4" y="1" width="2" height="2" fill="#4e342e"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Fosil tengkorak + tulang rusuk & ekor dino -->
+      <div class="fosil-dino fosil-1">
+        <svg viewBox="0 0 38 14" width="228" height="84" shape-rendering="crispEdges">
+          <!-- Tengkorak dino -->
+          <rect x="1" y="4" width="11" height="4" fill="#efe9d5"/>
+          <rect x="3" y="2" width="8" height="2" fill="#f7f3e6"/>
+          <rect x="5" y="1" width="4" height="1" fill="#efe9d5"/>
+          <!-- Rongga mata & temporal -->
+          <rect x="7" y="3" width="2" height="2" fill="#2d1a0f"/>
+          <rect x="4" y="4" width="2" height="2" fill="#2d1a0f"/>
+          <!-- Rahang bawah & gigi -->
+          <rect x="2" y="8" width="9" height="2" fill="#d8cfb8"/>
+          <rect x="2" y="7" width="1" height="1" fill="#ffffff"/>
+          <rect x="4" y="7" width="1" height="1" fill="#ffffff"/>
+          <rect x="6" y="7" width="1" height="1" fill="#ffffff"/>
+          <rect x="8" y="7" width="1" height="1" fill="#ffffff"/>
+          <!-- Ruas tulang belakang & tulang rusuk -->
+          <rect x="12" y="5" width="18" height="2" fill="#efe9d5"/>
+          <rect x="14" y="7" width="2" height="4" fill="#e6dec8"/>
+          <rect x="15" y="10" width="2" height="2" fill="#cfc5ad"/>
+          <rect x="18" y="7" width="2" height="5" fill="#e6dec8"/>
+          <rect x="19" y="11" width="2" height="2" fill="#cfc5ad"/>
+          <rect x="22" y="7" width="2" height="4" fill="#e6dec8"/>
+          <rect x="23" y="10" width="2" height="2" fill="#cfc5ad"/>
+          <rect x="26" y="7" width="2" height="3" fill="#e6dec8"/>
+          <!-- Ekor tulang -->
+          <rect x="30" y="5" width="4" height="2" fill="#dfd6be"/>
+          <rect x="34" y="4" width="3" height="2" fill="#cfc5ad"/>
+        </svg>
+      </div>
+
+      <!-- Fosil tulang paha (femur) besar di kanan bawah -->
+      <div class="fosil-dino fosil-2">
+        <svg viewBox="0 0 24 10" width="144" height="60" shape-rendering="crispEdges">
+          <rect x="1" y="1" width="4" height="3" fill="#f7f3e6"/>
+          <rect x="1" y="5" width="4" height="3" fill="#cfc5ad"/>
+          <rect x="3" y="3" width="3" height="3" fill="#efe9d5"/>
+          <rect x="6" y="3" width="12" height="2" fill="#f7f3e6"/>
+          <rect x="6" y="5" width="12" height="2" fill="#cfc5ad"/>
+          <rect x="18" y="2" width="3" height="3" fill="#efe9d5"/>
+          <rect x="19" y="1" width="4" height="3" fill="#f7f3e6"/>
+          <rect x="19" y="5" width="4" height="3" fill="#cfc5ad"/>
+        </svg>
+      </div>
+    </div>
+
+    <section class="kotak kiri interaktif" id="about-me" data-section="aktif">
+      <div class="kotak-kepala">
+        <h2>About me</h2>
+        <span class="status-badge">[BUKA]</span>
+      </div>
+      <p class="ringkasan">Danish Andra Perdana, 15 tahun, pelajar SMPN 14 Balikpapan yang suka ngulik teknologi &amp; bikin proyek.</p>
+      <div class="detail-panel" hidden>
+        <p>Danish Andra perdana lebih kerap dikenal Andra adalah salah satu murid SMPN 14 balikpapan. dia adalah front end devloper dan dia sekarang sedang mendalami ilmu JS. dia memiliki banyak hobby, salah satu nya ialah bermain rubik. dia juga dikenal mampu berbicara bahasa inggris.</p>
+      </div>
+    </section>
+
+    <div class="jalur-titik turun-kanan" aria-hidden="true"></div>
+
+    <a class="kotak kanan tautan-proyek" id="project" href="project.html">
+      <div class="kotak-kepala">
+        <h2>Project</h2>
+        <span class="status-badge">[HALAMAN]</span>
+      </div>
+      <p class="ringkasan">Jawa# (JawaSharp) — bahasa pemrograman interpretatif berbasis Node.js bergaya Jawa Ngoko. Klik untuk buka halaman proyek!</p>
+    </a>
+
+    <div class="jalur-titik turun-kiri" aria-hidden="true"></div>
+
+    <section class="kotak kiri interaktif" id="sd" data-section="aktif">
+      <div class="kotak-kepala">
+        <h2>SD</h2>
+        <span class="status-badge">[BUKA]</span>
+      </div>
+      <p class="ringkasan">Belajar Informatika sejak kelas 5 SD memakai laptop ayah, dari PowerPoint sampai Excel.</p>
+      <div class="detail-panel" hidden>
+        <ul class="daftar-item">
+          <li><strong>Kelas 5:</strong> Mengenal dasar software &amp; aplikasi perkantoran Microsoft PowerPoint, bikin presentasi sederhana hingga game tebak hewan.</li>
+          <li><strong>Kelas 6:</strong> Belajar Microsoft Excel, memahami fungsi <code>SUM</code>, <code>AVG</code>, <code>max</code>, <code>min</code>, <code>count</code>, serta operator <code>[+-:*]</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="jalur-titik turun-kanan" aria-hidden="true"></div>
+
+    <section class="kotak kanan interaktif" id="smp" data-section="aktif">
+      <div class="kotak-kepala">
+        <h2>SMP</h2>
+        <span class="status-badge">[BUKA]</span>
+      </div>
+      <p class="ringkasan">Makin mendalami Informatika dari kelas 7–9, lomba Scratch se-Balikpapan, hingga nilai 100.</p>
+      <div class="detail-panel" hidden>
+        <ul class="daftar-item">
+          <li><strong>Kelas 7:</strong> Belajar OS, software perkantoran, hardware (monitor, mouse, keyboard), serta Excel (<code>SUM</code>, <code>AVG</code>, <code>max</code>, <code>min</code>, <code>count</code>) dan berhasil menaikkan nilai akhir semester 1.</li>
+          <li><strong>Kelas 8:</strong> Belajar Google Docs, jaringan LAN/WAN/MAN/PAN, serta lanjutan pengolahan data (<code>sumif</code>, <code>countif</code>, <code>index</code>).</li>
+          <li><strong>Kelas 9:</strong> 4 pilar berpikir komputasional, Tree &amp; Graph, terpilih mewakili sekolah di lomba game Scratch se-kota Balikpapan (Sekolah Nasional KPS — game memilah sampah), belajar HTML, CSS, JavaScript, dan dapat nilai Informatika 100.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="jalur-titik turun-kiri" aria-hidden="true"></div>
+
+    <section class="kotak kiri terkunci" id="coming-soon" data-section="terkunci" aria-disabled="true">
+      <div class="kotak-kepala">
+        <h2>Coming soon</h2>
+        <span class="status-badge terkunci-badge">[TERKUNCI]</span>
+      </div>
+      <p class="ringkasan">Untuk semester 2 nanti yaa — masih dikunci dulu!</p>
+    </section>
+
+    <div class="aksi-balik-main">
+      <a href="#top" class="tombol-balik-main" id="btn-balik-main">^ Balik ke Main</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Danish Andra</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
